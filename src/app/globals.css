@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* 60% Canvas: Warm Silk Cream */
+  --bg-light: #F6F1E7;
+  /* 30% Cards: Soft Sand Cream */
+  --surface-light: #EFE8D8;
+  --ink-light: #1A1816;
+  --muted-light: #5C554B;
+  --border-light: rgba(158, 126, 62, 0.25);
+
+  /* Highlight: Deep Obsidian (navbar, final LET'S TALK card) */
+  --bg-dark: #141416;
+  --surface-dark: #141416;
+  --ink-dark: #F6F1E7;
+  --muted-dark: #B5AEA1;
+  --border-dark: rgba(212, 175, 55, 0.25);
+
+  /* 10% Accent: Antique & Shining Gold */
+  --accent: #9E7E3E;
+  --accent-gold: #D4AF37;
+  --accent-strong: #8A6D32;
+  --accent-soft: #EFE8D8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-light);
+  color: var(--ink-light);
+}
+
+body {
+  background-color: var(--bg-light);
+  color: var(--ink-light);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  overflow-x: clip;
+}
+
+/* Subtle geometric Pucuk Rebung / Songket SVG patterns with radial fade mask */
+@layer utilities {
+  .bg-songket-light {
+    position: relative;
+  }
+
+  .bg-songket-light::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239E7E3E' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M32 24 L40 32 L32 40 L24 32 Z'/%3E%3Cpath d='M0 32 L8 24 L16 32 L8 40 Z'/%3E%3Cpath d='M48 32 L56 24 L64 32 L56 40 Z'/%3E%3Cpath d='M32 0 L40 8 L32 16 L24 8 Z'/%3E%3Cpath d='M32 48 L40 56 L32 64 L24 56 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  }
+
+  .bg-songket-dark {
+    position: relative;
+  }
+
+  .bg-songket-dark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239E7E3E' stroke-width='0.9'%3E%3Cpath d='M32 4 L60 32 L32 60 L4 32 Z'/%3E%3Cpath d='M32 14 L50 32 L32 50 L14 32 Z'/%3E%3Cpath d='M32 24 L40 32 L32 40 L24 32 Z'/%3E%3Cpath d='M0 32 L8 24 L16 32 L8 40 Z'/%3E%3Cpath d='M48 32 L56 24 L64 32 L56 40 Z'/%3E%3Cpath d='M32 0 L40 8 L32 16 L24 8 Z'/%3E%3Cpath d='M32 48 L40 56 L32 64 L24 56 Z'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+    -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+  }
+
+  .font-display-tight {
+    font-family: var(--font-plus-jakarta-sans), sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .spotlight-border {
+    padding: 1px;
+    background: radial-gradient(
+      260px circle at var(--mouse-x, -300px) var(--mouse-y, -300px),
+      rgba(212, 175, 55, 0.8),
+      transparent 65%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
